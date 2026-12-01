@@ -63,7 +63,7 @@ webauthn>=2.0.0,<3.0.0
 # ldap3>=2.9,<3.0
 
 # Utilities
-python-dateutil>=2.9.0
+python-dateutil>=4.0.0
 # HTML→DOCX (Berichts-Center #1350/#1381 + Dokumenten-Management #1149): shared/documents/export
 # nutzt BeautifulSoup. Fehlte im Image → 'Interner Serverfehler' bei Berichts-/Dokument-Export
 # unter Docker (#1404).
