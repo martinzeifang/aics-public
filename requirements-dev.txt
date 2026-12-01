@@ -12,7 +12,7 @@ testcontainers[postgresql]>=4.0.0,<5.0.0
 # Undefinierte Namen (#1896): im Backend gab es für diese Klasse keinen
 # Prüfer. 862 Dateien in ~4 s; der Wächter liegt in
 # tests/test_undefinierte_namen_1896.py und wird nur bei NameError rot.
-pyflakes>=3.2,<5.0
+pyflakes>=4.1.0,<5.0
 
 # SAST (#736)
 bandit>=1.8,<2.0
