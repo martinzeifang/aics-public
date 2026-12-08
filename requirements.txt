@@ -51,7 +51,7 @@ pdfminer.six>=20251107  # CVE-2025-64512 (unsichere Pickle-Deserialisierung in C
 flasgger>=0.9.7,<1.0.0
 
 # 2FA (TOTP + QR-Code-Rendering)
-pyotp>=2.9.0,<3.0.0
+pyotp>=2.12.4,<3.0.0
 qrcode>=7.4.2,<9.0.0
 
 # Passkey / WebAuthn / FIDO2 (Sprint ε)
