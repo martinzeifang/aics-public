@@ -1,0 +1,69 @@
+{
+  "titel": "Dokumenten-Unterschrift",
+  "untertitel": "Elektronische Signatur nach eIDAS — SES, AES, QES",
+  "neu": "Neuer Signaturvorgang",
+  "hochladen": "PDF auswählen",
+  "titelFeld": "Titel",
+  "stufe": "Signaturstufe",
+  "anbieter": "Anbieter",
+  "anbieterAuto": "automatisch (nach Stufe)",
+  "projekt": "Projekt",
+  "anlegen": "Vorgang anlegen",
+  "abbrechen": "Abbrechen",
+  "stufen": {
+    "SES": "SES — einfach (Versiegelung, Integrität)",
+    "AES": "AES — fortgeschritten (Haus-Zertifikat)",
+    "QES": "QES — qualifiziert (QTSP, rechtsverbindlich)"
+  },
+  "liste": {
+    "leer": "Noch keine Signaturvorgänge.",
+    "titel": "Titel",
+    "stufe": "Stufe",
+    "status": "Status",
+    "anbieter": "Anbieter",
+    "datum": "Angelegt"
+  },
+  "status": {
+    "entwurf": "Entwurf",
+    "vorbereitet": "Vorbereitet",
+    "ausstehend": "Ausstehend",
+    "teil_signiert": "Teilweise signiert",
+    "signiert": "Signiert",
+    "archiviert": "Archiviert",
+    "abgelehnt": "Abgelehnt",
+    "verworfen": "Verworfen",
+    "abgelaufen": "Abgelaufen",
+    "fehlgeschlagen": "Fehlgeschlagen"
+  },
+  "aktion": {
+    "signierenLokal": "Lokal signieren",
+    "externStarten": "Beim Anbieter signieren lassen",
+    "verifizieren": "Signatur prüfen",
+    "dokument": "Dokument herunterladen",
+    "verwerfen": "Verwerfen",
+    "detail": "Details"
+  },
+  "egress": {
+    "titel": "Datenausgang bestätigen",
+    "text": "Das Dokument wird zur Signatur an einen externen Anbieter gesendet. Vertraulicher Inhalt verlässt damit das Haus.",
+    "bestaetigen": "Datenausgang erlauben und senden"
+  },
+  "verifikation": {
+    "titel": "Signatur prüfen",
+    "pdfWaehlen": "Signiertes PDF auswählen",
+    "pruefen": "Prüfen",
+    "stufe": "Erkannte Stufe",
+    "intakt": "Integrität",
+    "intaktJa": "unverändert seit der Signatur",
+    "intaktNein": "Integrität verletzt — seit der Signatur verändert",
+    "vertrauen": "Vertrauen",
+    "vertrauenJa": "vertrauenswürdig",
+    "vertrauenNein": "nicht automatisch vertrauenswürdig",
+    "unterzeichner": "Unterzeichner",
+    "hinweise": "Hinweise",
+    "qtsp": "Qualifizierter Anbieter"
+  },
+  "verwerfenGrund": "Begründung für das Verwerfen (mind. 10 Zeichen)",
+  "fehlerLaden": "Signaturvorgänge konnten nicht geladen werden.",
+  "signiertHinweis": "Signiert — das Dokument liegt unveränderlich im Archiv."
+}
