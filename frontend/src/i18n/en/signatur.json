@@ -1,0 +1,69 @@
+{
+  "titel": "Document Signing",
+  "untertitel": "Electronic signatures under eIDAS — SES, AES, QES",
+  "neu": "New signing process",
+  "hochladen": "Choose PDF",
+  "titelFeld": "Title",
+  "stufe": "Signature level",
+  "anbieter": "Provider",
+  "anbieterAuto": "automatic (by level)",
+  "projekt": "Project",
+  "anlegen": "Create process",
+  "abbrechen": "Cancel",
+  "stufen": {
+    "SES": "SES — simple (sealing, integrity)",
+    "AES": "AES — advanced (house certificate)",
+    "QES": "QES — qualified (QTSP, legally binding)"
+  },
+  "liste": {
+    "leer": "No signing processes yet.",
+    "titel": "Title",
+    "stufe": "Level",
+    "status": "Status",
+    "anbieter": "Provider",
+    "datum": "Created"
+  },
+  "status": {
+    "entwurf": "Draft",
+    "vorbereitet": "Prepared",
+    "ausstehend": "Pending",
+    "teil_signiert": "Partially signed",
+    "signiert": "Signed",
+    "archiviert": "Archived",
+    "abgelehnt": "Rejected",
+    "verworfen": "Discarded",
+    "abgelaufen": "Expired",
+    "fehlgeschlagen": "Failed"
+  },
+  "aktion": {
+    "signierenLokal": "Sign locally",
+    "externStarten": "Sign with provider",
+    "verifizieren": "Verify signature",
+    "dokument": "Download document",
+    "verwerfen": "Discard",
+    "detail": "Details"
+  },
+  "egress": {
+    "titel": "Confirm data egress",
+    "text": "The document will be sent to an external provider for signing. Confidential content leaves the house.",
+    "bestaetigen": "Allow egress and send"
+  },
+  "verifikation": {
+    "titel": "Verify signature",
+    "pdfWaehlen": "Choose signed PDF",
+    "pruefen": "Verify",
+    "stufe": "Detected level",
+    "intakt": "Integrity",
+    "intaktJa": "unchanged since signing",
+    "intaktNein": "Integrity violated — changed since signing",
+    "vertrauen": "Trust",
+    "vertrauenJa": "trustworthy",
+    "vertrauenNein": "not automatically trustworthy",
+    "unterzeichner": "Signer",
+    "hinweise": "Notes",
+    "qtsp": "Qualified provider"
+  },
+  "verwerfenGrund": "Reason for discarding (at least 10 characters)",
+  "fehlerLaden": "Signing processes could not be loaded.",
+  "signiertHinweis": "Signed — the document is stored immutably in the archive."
+}
