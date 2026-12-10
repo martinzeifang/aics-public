@@ -1,0 +1,143 @@
+{
+  "module": "signatur",
+  "title": "Signatures (SES · AES · QES)",
+  "regulation": "Regulation (EU) No 910/2014 (eIDAS) · German Civil Code §§ 126, 126a, 126b · Code of Civil Procedure §§ 130a, 371a",
+  "purpose": "Sign documents electronically — from a simple in-house signature to a qualified signature via a trust service provider. This help explains the three levels, the providers with their possibilities and limits, and which level fits which document.",
+  "frameworksTitle": "The three levels — when to use which",
+  "frameworksZuerst": true,
+  "frameworks": [
+    {
+      "name": "SES — simple electronic signature",
+      "ref": "eIDAS Art. 3(10) · Art. 25(1)",
+      "whenToUse": "Right for internal approvals, minutes, reports and anything without a form requirement. In the Suite: visible signature in the PDF plus checksum and audit trail (who, when, which version). Possible: immediately, no certificate, no cost, no data leaving the house. Limit: no embedded certificate — Acrobat shows no signature; attribution to the person rests on the Suite's login and audit trail. Does not satisfy a statutory written form; its evidential value is assessed freely."
+    },
+    {
+      "name": "AES — advanced electronic signature",
+      "ref": "eIDAS Art. 3(11) · Art. 26",
+      "whenToUse": "Right when the document must be verifiably attributed and protected against change — e.g. the EU declaration of conformity (CRA, AI Act), private expert reports, evidence for customers. Art. 26 requires: uniquely linked to the signatory, capable of identifying them, created using data under their sole control, subsequent changes detectable. In the Suite: PAdES signature embedded in the PDF, verifiable in Acrobat. Limit: with the in-house certificate the signature vouches for the organisation — a strictly person-bound AES needs a personal certificate per person. Does not satisfy a written form."
+    },
+    {
+      "name": "QES — qualified electronic signature",
+      "ref": "eIDAS Art. 3(12) · Art. 25(2) · German Civil Code § 126a · Code of Civil Procedure §§ 130a, 371a",
+      "whenToUse": "Right where the law requires written form (§ 126a BGB) or a court expects an electronic document with a qualified signature (§ 130a(3) ZPO, e.g. court expert reports). Same legal effect as a handwritten signature (Art. 25(2)), recognised across the EU, prima facie evidence of authenticity (§ 371a ZPO). Only via a qualified trust service provider (EU Trusted List) with identity verification. Limit: account and identification required, costs per signature, data leaves the house. Some declarations exclude the electronic form entirely (e.g. § 623 BGB, termination of employment)."
+    }
+  ],
+  "legalBasis": {
+    "title": "Legal framework",
+    "intro": "The level determines the legal effect — not the appearance. An inserted image of a signature is not an AES or QES by itself; the level comes from the cryptographic signature behind it.",
+    "bullets": [
+      "eIDAS Art. 25(1): an electronic signature shall not be denied legal effect and admissibility as evidence solely because it is electronic or not qualified.",
+      "eIDAS Art. 25(2): only the QES has the equivalent legal effect of a handwritten signature.",
+      "German Civil Code § 126a: statutory written form is replaced electronically only by a QES. § 126b (text form) needs no signature.",
+      "Code of Civil Procedure § 130a(3): documents filed with a court (including expert reports) carry a QES of the responsible person — or are signed simply and filed via a secure transmission channel (e.g. eBO, beA). That channel is outside the Suite.",
+      "CRA Annex V No. 8 and AI Act Art. 47: the EU declaration of conformity is signed; neither prescribes a specific eIDAS level. The AI Act explicitly allows an electronically signed declaration."
+    ]
+  },
+  "implementation": {
+    "title": "Providers and types — possibilities and limits",
+    "intro": "The Suite separates the level (what applies legally) from the provider (who signs). The setup defines which provider handles which level.",
+    "bullets": [
+      "Local · SES: signature in-house, no certificate, no data leaving the house. Limit: no signature visible in Acrobat; evidential value via the audit trail.",
+      "Local · AES with in-house certificate: the Suite creates its own certificate and embeds a PAdES signature. Possible: free, immediate, no data leaving the house. Limits: Acrobat reports “identity unknown” until the root certificate is installed as trusted on the recipient's side; the signature stands for the organisation, not an individual.",
+      "Local · AES with imported certificate (PKCS#12): e.g. a personal certificate from a certification authority. Possible: identity verified by the CA; if it is on Adobe's list (AATL), Acrobat shows the signature as trusted. Limit: the key is stored (encrypted) on the server — the person's “sole control” under Art. 26 is limited.",
+      "D-Trust sign-me (via CSC) · QES: qualified trust service provider of the German Federal Printing Office; one-time identification with the national ID card. Possible: genuine QES, only the document hash leaves the house. Limits: account with the provider, cost per signature, confirmation of data egress. Further qualified providers with a CSC interface can be connected the same way.",
+      "DocuSign: envelope with signatories by e-mail — useful when customers or partners sign. Limits: the whole PDF goes to DocuSign (check data processing agreement); the level depends on the DocuSign product (QES only with the EU-qualified offering).",
+      "Adobe Acrobat Sign: like DocuSign with an Adobe account; QES via connected qualified cloud signatures. Same data egress limits.",
+      "External providers report the result via webhook. If the Suite is not reachable from outside, use “Fetch status” on the process.",
+      "Verify (🔎 in the signature view) distinguishes “intact” (unchanged since signing) from “trusted” (certificate from a recognised list). An in-house AES is intact but not trusted until the root certificate is installed."
+    ]
+  },
+  "moduleSpecific": {
+    "title": "Which level for which document?",
+    "intro": "Rules of thumb — law, contract and the recipient's requirement decide.",
+    "bullets": [
+      "Internal approvals, minutes, reports, acknowledgements → SES.",
+      "EU declaration of conformity (CRA, AI Act) → AES; best with a personal certificate of the signatory. QES if a customer or authority requires it. The Suite does not let a draft declaration be signed.",
+      "Private expert reports, test reports, evidence for customers → AES; QES if the client requires it or written form was agreed.",
+      "Court expert reports → QES (§ 130a(3) ZPO) — or simple signature via a secure transmission channel outside the Suite.",
+      "Contracts and declarations with statutory written form → QES (§ 126a BGB). Where the electronic form is excluded (e.g. § 623 BGB), a QES does not help either.",
+      "Signatures of customers or partners without access to the Suite → DocuSign or Adobe Acrobat Sign, or QES via their own trust service provider."
+    ]
+  },
+  "areas": [
+    {
+      "id": "status",
+      "title": "Readiness",
+      "zweck": "Shows per level whether it can be used right now and via which provider. “not ready” means: no provider set up for this level.",
+      "pflichtfelder": [
+        "None — the overview follows from the sections below."
+      ],
+      "tipps": [
+        "SES is ready without setup.",
+        "AES becomes ready once a certificate is selected; QES once an external provider with credentials is active."
+      ]
+    },
+    {
+      "id": "aes",
+      "title": "AES certificate",
+      "zweck": "The certificate the local provider uses to embed AES signatures.",
+      "pflichtfelder": [
+        "Create in-house certificate: name and organisation.",
+        "Or import a certificate: PKCS#12 file (.p12/.pfx) and its password.",
+        "Then select the certificate for AES."
+      ],
+      "anleitung": "To get started, create an in-house certificate. Where recipients should see the signature in Acrobat without a warning, or a specific person's signature must be provable, import a personal certificate from a recognised certification authority.",
+      "tipps": [
+        "The password is stored encrypted and never shown again.",
+        "Certificates expire — import or create a new one in time.",
+        "For in-house certificates: give recipients the root certificate so Acrobat does not report “identity unknown”."
+      ]
+    },
+    {
+      "id": "extern",
+      "title": "External providers (QES)",
+      "zweck": "Credentials for D-Trust sign-me (CSC), DocuSign and Adobe Acrobat Sign.",
+      "pflichtfelder": [
+        "The fields per provider are on its card (e.g. client ID and client secret, account ID, integration key, base URL).",
+        "Activate the provider."
+      ],
+      "anleitung": "Create credentials with the provider (usually first in its test environment), enter them here, save, activate. “available” appears only with complete credentials.",
+      "tipps": [
+        "Secrets are stored encrypted; an empty field overwrites nothing.",
+        "Each external start asks you to confirm the data egress.",
+        "Without a public address no webhook arrives — then use “Fetch status” on the process."
+      ]
+    },
+    {
+      "id": "standard",
+      "title": "Default provider per level",
+      "zweck": "Which provider handles a new process of a level when none is chosen.",
+      "pflichtfelder": [
+        "One available provider per level."
+      ],
+      "tipps": [
+        "Typical: SES and AES local, QES via the qualified provider."
+      ]
+    },
+    {
+      "id": "mandant",
+      "title": "Per company",
+      "zweck": "A different provider per level for individual companies — e.g. when a client uses its own DocuSign account.",
+      "pflichtfelder": [
+        "Company, level, provider."
+      ],
+      "tipps": [
+        "Without an entry the default applies."
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Handbook: Signatures",
+      "href": "docs:/modules/signatur/"
+    },
+    {
+      "label": "eIDAS Regulation (EUR-Lex)",
+      "href": "https://eur-lex.europa.eu/eli/reg/2014/910/oj"
+    },
+    {
+      "label": "EU Trusted List (qualified providers)",
+      "href": "https://eutl.ec.europa.eu/"
+    }
+  ]
+}
