@@ -1,0 +1,146 @@
+{
+  "module": "signatur",
+  "title": "Unterschrift (SES · AES · QES)",
+  "regulation": "Verordnung (EU) Nr. 910/2014 (eIDAS) · BGB §§ 126, 126a, 126b · ZPO §§ 130a, 371a",
+  "purpose": "Dokumente elektronisch unterschreiben — von der einfachen Unterschrift im Haus bis zur qualifizierten Signatur über einen Vertrauensdiensteanbieter. Diese Hilfe erklärt die drei Stufen, die Anbieter mit ihren Möglichkeiten und Grenzen und welche Stufe für welches Dokument richtig ist.",
+  "frameworksTitle": "Die drei Stufen — wann welche richtig ist",
+  "frameworksZuerst": true,
+  "frameworks": [
+    {
+      "name": "SES — einfache elektronische Signatur",
+      "ref": "eIDAS Art. 3 Nr. 10 · Art. 25 Abs. 1",
+      "whenToUse": "Richtig für interne Freigaben, Protokolle, Berichte und alles ohne Formvorschrift. In der Suite: sichtbare Unterschrift im PDF plus Prüfsumme und Revisionspfad (wer, wann, welcher Stand). Möglichkeit: sofort, ohne Zertifikat, ohne Kosten, ohne Datenausgang. Grenze: Kein eingebettetes Zertifikat — Acrobat zeigt keine Signatur; die Zuordnung zur Person beruht auf Anmeldung und Revisionspfad der Suite. Ersetzt keine gesetzliche Schriftform; der Beweiswert ist frei zu würdigen."
+    },
+    {
+      "name": "AES — fortgeschrittene elektronische Signatur",
+      "ref": "eIDAS Art. 3 Nr. 11 · Art. 26",
+      "whenToUse": "Richtig, wenn das Dokument nachprüfbar zugeordnet und gegen Änderung gesichert sein soll — z. B. EU-Konformitätserklärung (CRA, AI Act), Privatgutachten, Nachweise gegenüber Kunden. Art. 26 verlangt: eindeutig dem Unterzeichner zugeordnet, Identifizierung möglich, erstellt mit Daten unter seiner alleinigen Kontrolle, nachträgliche Änderung erkennbar. In der Suite: PAdES-Signatur, eingebettet ins PDF, in Acrobat prüfbar. Grenze: Mit dem Haus-Zertifikat bestätigt die Signatur die Organisation — eine streng personengebundene AES braucht ein persönliches Zertifikat je Person. Ersetzt keine Schriftform."
+    },
+    {
+      "name": "QES — qualifizierte elektronische Signatur",
+      "ref": "eIDAS Art. 3 Nr. 12 · Art. 25 Abs. 2 · BGB § 126a · ZPO §§ 130a, 371a",
+      "whenToUse": "Richtig, wo das Gesetz die Schriftform verlangt (§ 126a BGB) oder ein Gericht ein elektronisches Dokument mit qualifizierter Signatur erwartet (§ 130a Abs. 3 ZPO, z. B. Gerichtsgutachten). Rechtswirkung wie eine handschriftliche Unterschrift (Art. 25 Abs. 2), in der ganzen EU anerkannt, Anscheinsbeweis der Echtheit (§ 371a ZPO). Nur über einen qualifizierten Vertrauensdiensteanbieter (EU-Vertrauensliste) mit Identitätsprüfung der Person. Grenze: Konto und Identifizierung nötig, kostet je Signatur, Datenausgang an den Anbieter. Manche Erklärungen schließen die elektronische Form ganz aus (z. B. § 623 BGB, Kündigung des Arbeitsverhältnisses)."
+    }
+  ],
+  "legalBasis": {
+    "title": "Rechtsrahmen",
+    "intro": "Die Stufe bestimmt die Rechtswirkung — nicht das Aussehen. Ein eingefügtes Bild einer Unterschrift ist für sich keine AES oder QES; die Stufe kommt aus der kryptografischen Signatur dahinter.",
+    "bullets": [
+      "eIDAS Art. 25 Abs. 1: Einer elektronischen Signatur darf die Rechtswirkung und die Zulässigkeit als Beweismittel nicht allein deshalb abgesprochen werden, weil sie elektronisch ist oder nicht qualifiziert.",
+      "eIDAS Art. 25 Abs. 2: Nur die QES hat die gleiche Rechtswirkung wie eine handschriftliche Unterschrift.",
+      "BGB § 126a: Die gesetzliche Schriftform wird elektronisch nur mit einer QES ersetzt. § 126b (Textform) braucht keine Signatur.",
+      "ZPO § 130a Abs. 3: Bei Gericht eingereichte Dokumente (auch Gutachten) tragen eine QES der verantwortenden Person — oder werden einfach signiert über einen sicheren Übermittlungsweg (z. B. eBO, beA) eingereicht. Dieser Übermittlungsweg liegt außerhalb der Suite.",
+      "CRA Anhang V Nr. 8 und AI Act Art. 47: Die EU-Konformitätserklärung wird unterzeichnet; eine bestimmte eIDAS-Stufe schreiben beide nicht vor. Der AI Act lässt ausdrücklich eine elektronisch unterzeichnete Erklärung zu."
+    ]
+  },
+  "implementation": {
+    "title": "Anbieter und Typen — Möglichkeiten und Grenzen",
+    "intro": "Die Suite trennt die Stufe (was rechtlich gilt) vom Anbieter (wer signiert). Die Einrichtung legt fest, welcher Anbieter welche Stufe übernimmt.",
+    "bullets": [
+      "Lokal · SES: Unterschrift im Haus, kein Zertifikat, kein Datenausgang. Grenze: keine in Acrobat sichtbare Signatur, Beweiswert über den Revisionspfad.",
+      "Lokal · AES mit Haus-Zertifikat: Die Suite erzeugt ein eigenes Zertifikat und bettet eine PAdES-Signatur ein. Möglichkeit: kostenlos, sofort, kein Datenausgang. Grenzen: Acrobat meldet „Identität unbekannt“, bis das Stammzertifikat beim Empfänger als vertrauenswürdig installiert ist; die Signatur steht für die Organisation, nicht für eine einzelne Person.",
+      "Lokal · AES mit importiertem Zertifikat (PKCS#12): z. B. ein persönliches Zertifikat einer Zertifizierungsstelle. Möglichkeit: Identität von der Zertifizierungsstelle geprüft; steht diese in der Adobe-Liste (AATL), zeigt Acrobat die Signatur als vertrauenswürdig. Grenze: Der Schlüssel liegt (verschlüsselt) auf dem Server — die „alleinige Kontrolle“ der Person nach Art. 26 ist damit eingeschränkt.",
+      "D-Trust sign-me (über CSC) · QES: qualifizierter Vertrauensdiensteanbieter der Bundesdruckerei; Identifizierung einmalig mit dem Personalausweis. Möglichkeit: echte QES, nur der Hash des Dokuments verlässt das Haus. Grenzen: Konto beim Anbieter, Kosten je Signatur, Bestätigung des Datenausgangs. Weitere qualifizierte Anbieter mit CSC-Schnittstelle lassen sich gleich anbinden.",
+      "DocuSign: Umschlag mit Unterzeichnern per E-Mail — gut, wenn Kunden oder Partner unterschreiben. Grenzen: Das ganze PDF geht an DocuSign (Auftragsverarbeitung prüfen); die Stufe hängt vom gebuchten DocuSign-Produkt ab (QES nur mit dem EU-qualifizierten Angebot).",
+      "Adobe Acrobat Sign: wie DocuSign mit Adobe-Konto; QES über die angebundenen qualifizierten Cloud-Signaturen. Gleiche Grenzen beim Datenausgang.",
+      "Externe Anbieter melden das Ergebnis per Webhook. Ist die Suite von außen nicht erreichbar, hilft „Status abrufen“ am Vorgang.",
+      "Prüfen (🔎 in der Unterschrift-Ansicht) unterscheidet „intakt“ (seit der Signatur unverändert) von „vertrauenswürdig“ (Zertifikat aus einer anerkannten Liste). Eine Haus-AES ist intakt, aber ohne installiertes Stammzertifikat nicht vertrauenswürdig."
+    ]
+  },
+  "moduleSpecific": {
+    "title": "Welche Stufe für welches Dokument?",
+    "intro": "Faustregeln — maßgeblich sind Gesetz, Vertrag und die Anforderung des Empfängers.",
+    "bullets": [
+      "Interne Freigaben, Protokolle, Berichte, Kenntnisnahmen → SES.",
+      "EU-Konformitätserklärung (CRA, AI Act) → AES; mit persönlichem Zertifikat der unterzeichnenden Person am besten. QES, wenn Kunde oder Behörde sie verlangt. Eine Erklärung im Entwurf lässt die Suite nicht unterschreiben.",
+      "Privatgutachten, Prüfberichte, Nachweise gegenüber Kunden → AES; QES, wenn der Auftraggeber sie verlangt oder Schriftform vereinbart ist.",
+      "Gerichtsgutachten → QES (§ 130a Abs. 3 ZPO) — oder einfach signiert über einen sicheren Übermittlungsweg außerhalb der Suite.",
+      "Verträge und Erklärungen mit gesetzlicher Schriftform → QES (§ 126a BGB). Ist die elektronische Form ausgeschlossen (z. B. § 623 BGB), hilft auch die QES nicht.",
+      "Unterschriften von Kunden oder Partnern ohne eigenen Zugang zur Suite → DocuSign oder Adobe Acrobat Sign, bzw. QES über deren eigenen Vertrauensdiensteanbieter."
+    ]
+  },
+  "areas": [
+    {
+      "id": "status",
+      "title": "Einsatzbereitschaft",
+      "zweck": "Zeigt je Stufe, ob sie gerade genutzt werden kann und über welchen Anbieter. „nicht bereit“ heißt: kein Anbieter für diese Stufe eingerichtet.",
+      "pflichtfelder": [
+        "Keine — die Übersicht ergibt sich aus den Abschnitten darunter."
+      ],
+      "tipps": [
+        "SES ist ohne Einrichtung bereit.",
+        "AES wird bereit, sobald ein Zertifikat gewählt ist; QES, sobald ein externer Anbieter mit Zugangsdaten aktiv ist.",
+        "Die Einrichtung gilt für alle Mandanten: Sie steht Administratoren und der Rolle „Signatur-Verantwortlicher“ ohne Firmenbeschränkung offen, nicht der allgemeinen Rolle „Bearbeiter“."
+      ]
+    },
+    {
+      "id": "aes",
+      "title": "AES-Zertifikat",
+      "zweck": "Das Zertifikat, mit dem der lokale Anbieter AES-Signaturen einbettet.",
+      "pflichtfelder": [
+        "Haus-Zertifikat erzeugen: Name und Organisation.",
+        "Oder Zertifikat importieren: PKCS#12-Datei (.p12/.pfx) und ihr Passwort.",
+        "Anschließend das Zertifikat für AES wählen."
+      ],
+      "anleitung": "Für den Einstieg ein Haus-Zertifikat erzeugen. Wo Empfänger die Signatur in Acrobat ohne Warnung sehen sollen oder die Unterschrift einer bestimmten Person nachweisbar sein muss, ein persönliches Zertifikat einer anerkannten Zertifizierungsstelle importieren.",
+      "tipps": [
+        "Das Passwort wird verschlüsselt gespeichert und nie wieder angezeigt.",
+        "Ein Zertifikat läuft ab — rechtzeitig ein neues importieren oder erzeugen.",
+        "Für Haus-Zertifikate: Empfängern das Stammzertifikat mitgeben, damit Acrobat nicht „Identität unbekannt“ meldet."
+      ]
+    },
+    {
+      "id": "extern",
+      "title": "Externe Anbieter (QES)",
+      "zweck": "Zugangsdaten für D-Trust sign-me (CSC), DocuSign und Adobe Acrobat Sign.",
+      "pflichtfelder": [
+        "Die Felder je Anbieter stehen auf seiner Karte (z. B. Client-ID und Client-Secret, Konto-ID, Integrationsschlüssel, Basis-URL).",
+        "Anbieter aktivieren."
+      ],
+      "anleitung": "Zugangsdaten beim Anbieter anlegen (meist zuerst in dessen Testumgebung), hier eintragen, speichern, aktivieren. „verfügbar“ erscheint erst mit vollständigen Zugangsdaten.",
+      "tipps": [
+        "Geheimnisse werden verschlüsselt gespeichert; ein leeres Feld überschreibt nichts.",
+        "Die Basis-URL muss ein bekannter Endpunkt des Anbieters sein (DocuSign, Adobe, D-Trust). Ein anderer QTSP über die generische CSC-Schnittstelle wird zuerst in Einstellungen → „Erlaubte Ziele (Egress)“ eingetragen.",
+        "Wer die Basis-URL ändert, trägt die Zugangsdaten neu ein — die alten werden verworfen, damit ein Token nie an eine andere Adresse geht.",
+        "Jeder externe Start fragt nach der Bestätigung des Datenausgangs.",
+        "Ohne öffentliche Adresse kommt kein Webhook an — dann „Status abrufen“ am Vorgang nutzen."
+      ]
+    },
+    {
+      "id": "standard",
+      "title": "Standard-Anbieter je Stufe",
+      "zweck": "Welcher Anbieter einen neuen Vorgang einer Stufe übernimmt, wenn beim Anlegen keiner gewählt wird.",
+      "pflichtfelder": [
+        "Je Stufe ein verfügbarer Anbieter."
+      ],
+      "tipps": [
+        "Typisch: SES und AES lokal, QES über den qualifizierten Anbieter."
+      ]
+    },
+    {
+      "id": "mandant",
+      "title": "Abweichend je Mandant",
+      "zweck": "Für einzelne Firmen einen anderen Anbieter je Stufe — z. B. wenn ein Mandant sein eigenes DocuSign-Konto nutzt.",
+      "pflichtfelder": [
+        "Firma, Stufe, Anbieter."
+      ],
+      "tipps": [
+        "Ohne Eintrag gilt der Standard."
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Handbuch: Unterschrift",
+      "href": "docs:/modules/signatur/"
+    },
+    {
+      "label": "eIDAS-Verordnung (EUR-Lex)",
+      "href": "https://eur-lex.europa.eu/eli/reg/2014/910/oj"
+    },
+    {
+      "label": "EU-Vertrauensliste (qualifizierte Anbieter)",
+      "href": "https://eutl.ec.europa.eu/"
+    }
+  ]
+}
