@@ -1,0 +1,18 @@
+{
+  "account": "Konto",
+  "admin": "Administration",
+  "benutzer": "Benutzer",
+  "hilfe": "Hilfe",
+  "language": "Sprache",
+  "lizenzVerwalten": "→ Lizenz verwalten",
+  "login": "Anmelden",
+  "logo": "Logo",
+  "logout": "Abmelden",
+  "menu": "Menü",
+  "settings": "Einstellungen",
+  "sicherheit": "🔐 Sicherheit (2FA)",
+  "sidebarToggle": "Seitenleiste umschalten",
+  "title": "AI Compliance Suite",
+  "untertitel": "Compliance Management Platform",
+  "keineBerechtigung": "Für {v0} fehlt diesem Konto die Berechtigung „{v1}“ — deshalb die Weiterleitung hierher. Ein Administrator vergibt sie über eine Rolle oder Gruppe in der Benutzerverwaltung."
+}

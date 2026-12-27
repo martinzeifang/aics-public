@@ -1,0 +1,56 @@
+/* #2283: gemeinsame Optik des Bereichs Forensik — folgt den Gutachten-Reitern (#2277). */
+.fo { display: flex; flex-direction: column; gap: 14px; padding: 16px 0; font-size: 14px; }
+.fo h4 { margin: 0; font-size: 16px; font-weight: 600; color: var(--color-text, #222); }
+.fo .einleitung { margin: -6px 0 0; color: #666; font-size: 13px; max-width: 900px; line-height: 1.5; }
+.karte { background: var(--color-surface, #fff); border: 1px solid var(--color-border, #dde1e6);
+         border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.karte > .kopf { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+                 font-weight: 600; font-size: 14px; color: var(--color-primary-dark, #0d47a1);
+                 padding-bottom: 8px; border-bottom: 1px solid #eef0f3; }
+.karte > .kopf .rechts { margin-left: auto; display: flex; gap: 8px; align-items: center; font-weight: 400; }
+.zeile { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.zeile.ende { justify-content: flex-end; }
+.feld { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #555; min-width: 160px; flex: 1; }
+.feld.breit { flex-basis: 100%; }
+.raster .feld.breit { grid-column: 1 / -1; }
+.fo input:not([type=checkbox]):not([type=radio]):not([type=file]), .fo select, .fo textarea {
+  padding: 7px 10px; border: 1px solid var(--color-border, #dde1e6); border-radius: 6px;
+  font: inherit; font-size: 14px; background: var(--color-surface, #fff); color: inherit; }
+.fo textarea { min-height: 70px; resize: vertical; }
+.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 14px; }
+.hinweis { color: #666; font-size: 13px; margin: 0; }
+.warnung { background: #fff8e1; border: 1px solid #ffe082; color: #6d4c00; border-radius: 6px;
+           padding: 8px 12px; font-size: 13px; margin: 0; }
+.warnung ul { margin: 4px 0 0; padding-left: 18px; }
+.leer { color: #777; border: 1px dashed var(--color-border, #dde1e6); border-radius: 8px; padding: 22px;
+        text-align: center; margin: 0; background: var(--color-surface, #fff); }
+.tbl-rahmen { overflow-x: auto; border: 1px solid var(--color-border, #dde1e6); border-radius: 8px;
+              background: var(--color-surface, #fff); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th, .tbl td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #eef0f3; vertical-align: top; }
+.tbl th { font-weight: 600; color: #333; background: #fafbfc; white-space: nowrap; }
+.tbl tbody tr:last-child td { border-bottom: none; }
+.tbl tbody tr:hover td { background: #f7faff; }
+.tbl td.zeit { white-space: nowrap; font-variant-numeric: tabular-nums; color: #455a64; }
+.tbl td.text { min-width: 260px; max-width: 520px; }
+.tbl td.text small { display: block; color: #666; margin-top: 2px; white-space: pre-wrap; }
+.tbl tr.verworfen td { color: #999; text-decoration: line-through; }
+.tbl tr.gewaehlt td { background: #eef5ff; }
+.tbl td.aktion { white-space: nowrap; text-align: right; }
+.art { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 10px;
+       white-space: nowrap; background: #eceff1; color: #455a64; }
+.art-ereignis { background: #e3f2fd; color: #0d47a1; }
+.art-feststellung { background: #e8f5e9; color: #1b5e20; }
+.art-artefakt { background: #f3e5f5; color: #6a1b9a; }
+.art-luecke { background: #fff3e0; color: #e65100; }
+.art-macb { background: #eceff1; color: #37474f; }
+.vorbehalt { color: #b26a00; font-size: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 2px 8px;
+        border-radius: 12px; background: #eceff1; color: #37474f; margin: 2px 4px 2px 0; }
+.chip.dafuer { background: #e8f5e9; color: #1b5e20; }
+.chip.dagegen { background: #ffebee; color: #b71c1c; }
+.chip button { border: none; background: none; cursor: pointer; padding: 0 0 0 2px; color: inherit; opacity: .7; }
+.btn-link { background: none; border: none; color: #1565c0; cursor: pointer; padding: 3px 6px; font: inherit; font-size: 13px; }
+.btn-link:disabled { color: #aaa; cursor: default; }
+.code { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; }
+.zaehler { font-weight: 400; color: #666; font-size: 13px; }
